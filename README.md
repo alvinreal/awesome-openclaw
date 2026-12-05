@@ -161,6 +161,7 @@ Registries and platforms for finding or hosting skills. Individual skills are no
 <p align="right"><a href="#contents">⬆️ Back to Top</a></p>
 
 <a id="models-providers"></a>
+- [gfopcadmin-ops/openclaw-config-generator](https://github.com/gfopcadmin-ops/openclaw-config-generator) ![GitHub Repo stars](https://img.shields.io/github/stars/gfopcadmin-ops/openclaw-config-generator?style=social) - Single-file browser tool that generates a valid `config.json` and the matching `openclaw config set` commands. [Hosted version](https://openclawagent.us/tools/openclaw-config-generator.html).
 ## 🤖 Models & Providers
 
 Routers, catalogs, and provider bridges for the models an OpenClaw gateway calls.
