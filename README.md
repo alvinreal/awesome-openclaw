@@ -205,6 +205,8 @@ Routers, catalogs, and provider bridges for the models an OpenClaw gateway calls
 <a id="security-safety"></a>
 ## 🛡️ Security & Safety
 
+- [ApatheticMioz/clawguard](https://github.com/ApatheticMioz/clawguard) ![GitHub Repo stars](https://img.shields.io/github/stars/ApatheticMioz/clawguard?style=social) - Zero-dependency security scanner for OpenClaw configs, MCP servers, and skills: 23 rules from the 2026 incident record (ClawHavoc, hooks RCE, agentjacking), CI drift gating, and a zero-dep MCP server so agents can audit themselves.
+
 - [Tencent/AI-Infra-Guard](https://github.com/Tencent/AI-Infra-Guard) ![GitHub Repo stars](https://img.shields.io/github/stars/Tencent/AI-Infra-Guard?style=social) - Full-stack AI red-teaming platform with OpenClaw security scan, agent scan, skills scan, MCP scan, and jailbreak evaluation.
 - [ucsandman/dashclaw](https://github.com/ucsandman/dashclaw) ![GitHub Repo stars](https://img.shields.io/github/stars/ucsandman/dashclaw?style=social) - Decision infrastructure for AI agents with governance policies, human-in-the-loop approvals, risk scoring, replayable audit trails, and compliance controls.
 - [nearai/ironclaw](https://github.com/nearai/ironclaw) ![GitHub Repo stars](https://img.shields.io/github/stars/nearai/ironclaw?style=social) - Privacy- and security-focused Rust implementation inspired by OpenClaw.
