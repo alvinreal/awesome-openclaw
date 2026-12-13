@@ -1,3 +1,4 @@
+
 <div align="center">
 
 <img src="./media/hero-black.png" alt="Awesome OpenClaw — projects, memory, dashboards, security and runtimes for OpenClaw" width="100%">
@@ -300,6 +301,7 @@ Routers, catalogs, and provider bridges for the models an OpenClaw gateway calls
 - [liyupi/ai-guide](https://github.com/liyupi/ai-guide) ![GitHub Repo stars](https://img.shields.io/github/stars/liyupi/ai-guide?style=social) - Broad Chinese AI resource guide including OpenClaw onboarding tutorials and practical model usage.
 - [centminmod/explain-openclaw](https://github.com/centminmod/explain-openclaw) ![GitHub Repo stars](https://img.shields.io/github/stars/centminmod/explain-openclaw?style=social) - Multi-AI documentation covering architecture, security, and deployment.
 - [shuolucs/Awesome-OpenClaw-Research](https://github.com/shuolucs/Awesome-OpenClaw-Research) ![GitHub Repo stars](https://img.shields.io/github/stars/shuolucs/Awesome-OpenClaw-Research?style=social) - Research-oriented collection of papers, analyses, and resources on the OpenClaw ecosystem.
+- [tfpslg-web/openclaw-seo-aeo-auditor](https://github.com/tfpslg-web/openclaw-seo-aeo-auditor) ![GitHub Repo stars](https://img.shields.io/github/stars/tfpslg-web/openclaw-seo-aeo-auditor?style=social) - Read-only OpenClaw SEO/AEO site auditor (AI crawler `robots.txt` check & duplicate JSON-LD key validator) with bounded ops guide.
 
 <p align="right"><a href="#contents">⬆️ Back to Top</a></p>
 
