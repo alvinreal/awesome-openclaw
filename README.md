@@ -243,7 +243,7 @@ Routers, catalogs, and provider bridges for the models an OpenClaw gateway calls
 - [dream-num/openclaw-univer-office](https://github.com/dream-num/openclaw-univer-office) ![GitHub Repo stars](https://img.shields.io/github/stars/dream-num/openclaw-univer-office?style=social) - OpenClaw plugin for creating and reviewing collaborative office artifacts in Univer Workspace.
 - [techartdev/OpenClawHomeAssistant](https://github.com/techartdev/OpenClawHomeAssistant) ![GitHub Repo stars](https://img.shields.io/github/stars/techartdev/OpenClawHomeAssistant?style=social) - Home Assistant add-on that runs OpenClaw inside a Home Assistant instance.
 - [redf0x1/camofox-browser](https://github.com/redf0x1/camofox-browser) ![GitHub Repo stars](https://img.shields.io/github/stars/redf0x1/camofox-browser?style=social) - Anti-detection browser server for agents, with an OpenClaw plugin.
-- [staticbox-co/staticbox](https://github.com/staticbox-co/staticbox) ![GitHub Repo stars](https://img.shields.io/github/stars/staticbox-co/staticbox?style=social) - Persistent cloud Chrome browser on a fixed US residential IP for OpenClaw agents via Streamable HTTP MCP and ClawHub skill.
+- [staticbox-co/staticbox](https://github.com/staticbox-co/staticbox) ![GitHub Repo stars](https://img.shields.io/github/stars/staticbox-co/staticbox?style=social) - Hosted Chrome that the OpenClaw `browser` tool uses as a remote profile, keeping tabs, cookies, and sign-ins between runs.
 
 <p align="right"><a href="#contents">⬆️ Back to Top</a></p>
 
