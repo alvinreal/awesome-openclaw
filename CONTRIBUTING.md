@@ -101,6 +101,7 @@ Before opening a PR, check:
 - the description is concise and neutral
 - the entry is placed in the right section
 - the same repo is not already listed elsewhere in the README
+- you have starred this repository if you want CI to route the PR into the automated review queue (inclusion is still judged strictly on the curation rules above; if you prefer not to star, mention it on the PR for manual maintainer review)
 
 ### Automation Note
 

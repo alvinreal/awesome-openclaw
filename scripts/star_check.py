@@ -209,19 +209,20 @@ def touches_required_file(number: int) -> bool | None:
 
 def ask_body(login: str, *, approved: bool = False) -> str:
     if approved:
-        requirement = "A star is required before a listing PR is merged"
+        gate = "Starring is a lightweight gate before an approved listing PR is merged"
         next_step = "your PR will be ready to merge."
     else:
-        requirement = "A star is required before a listing PR is reviewed and merged"
+        gate = "Starring is a lightweight gate for listing PRs to enter our automated review queue"
         next_step = "your PR will continue through review."
     return "\n".join(
         [
             MARKER,
             f"Thanks for the submission, @{login}!",
             "",
-            f"It looks like you haven't starred this repository yet. {requirement} "
-            "— it's the one thing we ask in return for listing your project, and "
-            "it helps more developers discover the list (and the projects on it).",
+            f"It looks like you haven't starred this repository yet. {gate} — "
+            "inclusion itself is always judged strictly on merit and the "
+            "curation rules in `CONTRIBUTING.md`, and stars help more people "
+            "discover the list (and the projects on it).",
             "",
             f"You can star it at the top of https://github.com/{REPO}, or from a terminal:",
             "",
@@ -230,7 +231,8 @@ def ask_body(login: str, *, approved: bool = False) -> str:
             "```",
             "",
             f"Once you do, the `{LABEL}` label will be removed automatically "
-            f"and {next_step} If you already starred and this bot missed it, "
+            f"and {next_step} If you already starred and this bot missed it — "
+            "or if you'd prefer manual maintainer review without starring — "
             "leave a comment and a maintainer will sort it out.",
         ]
     )
