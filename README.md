@@ -199,6 +199,7 @@ Routers, catalogs, and provider bridges for the models an OpenClaw gateway calls
 - [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) ![GitHub Repo stars](https://img.shields.io/github/stars/thedotmack/claude-mem?style=social) - Persistent session memory for agents including OpenClaw — capture, compress, and reinject relevant context across runs.
 - [max-ng/datamoat](https://github.com/max-ng/datamoat) ![GitHub Repo stars](https://img.shields.io/github/stars/max-ng/datamoat?style=social) - Export, back up, search, and reuse conversation memory across ChatGPT, Claude, Codex, Cursor, and OpenClaw.
 - [ElonAug7/Mnemosyne-agentmemory-engine-openclaw-hermes](https://github.com/ElonAug7/Mnemosyne-agentmemory-engine-openclaw-hermes) ![GitHub Repo stars](https://img.shields.io/github/stars/ElonAug7/Mnemosyne-agentmemory-engine-openclaw-hermes?style=social) - Local-first memory engine for OpenClaw and Hermes agents: a four-layer plain-Markdown store ranked by compound-cue formulas, with no embedding API or vector DB.
+- [yonetomo113/memory-doctor](https://github.com/yonetomo113/memory-doctor) ![GitHub Repo stars](https://img.shields.io/github/stars/yonetomo113/memory-doctor?style=social) - Dependency-free Python CLI that keeps file-based agent memory files within a byte budget by moving entries into SHA-256-verified detail files, with plan-based writes and backup recovery.
 
 <p align="right"><a href="#contents">⬆️ Back to Top</a></p>
 
