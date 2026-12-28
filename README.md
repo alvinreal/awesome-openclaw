@@ -223,6 +223,7 @@ Routers, catalogs, and provider bridges for the models an OpenClaw gateway calls
 <a id="plugins-channel-integrations"></a>
 ## 🔌 Plugins & Channel Integrations
 
+- [Work Address OpenClaw adapter](https://github.com/work-address/dashboard/tree/main/packages/agent-tracker-openclaw) ![GitHub Repo stars](https://img.shields.io/github/stars/work-address/dashboard?style=social) - Records supported OpenClaw gateway run durations against a client project in Work Address.
 - [soimy/openclaw-channel-dingtalk](https://github.com/soimy/openclaw-channel-dingtalk) ![GitHub Repo stars](https://img.shields.io/github/stars/soimy/openclaw-channel-dingtalk?style=social) - DingTalk channel plugin for OpenClaw.
 - [larksuite/openclaw-lark](https://github.com/larksuite/openclaw-lark) ![GitHub Repo stars](https://img.shields.io/github/stars/larksuite/openclaw-lark?style=social) - Official Feishu and Lark channel plugin.
 - [AlexAnys/openclaw-feishu](https://github.com/AlexAnys/openclaw-feishu) ![GitHub Repo stars](https://img.shields.io/github/stars/AlexAnys/openclaw-feishu?style=social) - Feishu integration guide and plugin path.
