@@ -157,6 +157,7 @@ Registries and platforms for finding or hosting skills. Individual skills are no
 - [TunMax/openclaw_computer](https://github.com/TunMax/openclaw_computer) ![GitHub Repo stars](https://img.shields.io/github/stars/TunMax/openclaw_computer?style=social) - Debian desktop container with OpenClaw preinstalled for browser-based hosted containers.
 - [Continuum-AI-Corp/OrcaReplay](https://github.com/Continuum-AI-Corp/OrcaReplay) ![GitHub Repo stars](https://img.shields.io/github/stars/Continuum-AI-Corp/OrcaReplay?style=social) - Record an OpenClaw run and replay it offline, including gateway calls and spawned coding agents.
 - [aai-labs/agent-barn](https://github.com/aai-labs/agent-barn) ![GitHub Repo stars](https://img.shields.io/github/stars/aai-labs/agent-barn?style=social) - Control plane for AI agent teams: runs OpenClaw and Hermes runtimes on your own Kubernetes cluster via Helm, with chat front ends in Slack, Teams, Telegram, Discord and email.
+- [ID-Robots/clawbox](https://github.com/ID-Robots/clawbox) ![GitHub Repo stars](https://img.shields.io/github/stars/ID-Robots/clawbox?style=social) - Source-available OS for an NVIDIA Jetson Orin Nano appliance that sets up OpenClaw through a browser wizard, with a web desktop and on-device models.
 
 <p align="right"><a href="#contents">⬆️ Back to Top</a></p>
 
