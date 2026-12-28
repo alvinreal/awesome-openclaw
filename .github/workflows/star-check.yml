@@ -18,7 +18,7 @@ on:
   workflow_dispatch:
     inputs:
       check_all_open:
-        description: "Also check open unreviewed PRs without missing-star"
+        description: "Also check all open non-rejected PRs without missing-star"
         required: false
         type: boolean
         default: false

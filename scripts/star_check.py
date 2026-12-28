@@ -42,13 +42,12 @@ EXEMPT_AUTHORS = {"alvinreal", "alvinunreal", "tonyzedginidze"}
 SKIP_LABELS = {
     "maintainer-override",
     "skip-star-check",
-    "agent:reviewed",
-    "agent:approved",
     "agent:rejected",
     "stale",
 }
 REQUIRED_FILE = "README.md"
 MAX_STAR_PAGES = 15
+SMALL_REPO_STAR_LIMIT = 1500
 RECENT_SWEEP_HOURS = 48
 
 LOGIN_RE = re.compile(r"^[A-Za-z0-9](?:-?[A-Za-z0-9]){0,38}$")
@@ -104,23 +103,56 @@ def api(
 
 
 @functools.cache
-def repo_id() -> int | None:
+def repo_meta() -> dict[str, Any] | None:
     data, err = api("GET", f"repos/{REPO}")
     if err or not isinstance(data, dict):
         print(f"warning: could not read repo metadata for {REPO} ({err})", file=sys.stderr)
         return None
-    return data.get("id")
+    return data
 
 
+def repo_id() -> int | None:
+    meta = repo_meta()
+    return meta.get("id") if meta else None
+
+
+@functools.cache
+def small_repo_stargazers() -> frozenset[str] | None:
+    """Fetch all stargazers in one cached pass when repo has <= SMALL_REPO_STAR_LIMIT stars."""
+    meta = repo_meta()
+    if not meta:
+        return None
+    count = meta.get("stargazers_count")
+    if not isinstance(count, int) or count > SMALL_REPO_STAR_LIMIT:
+        return None
+    names: set[str] = set()
+    max_pages = (SMALL_REPO_STAR_LIMIT // 100) + 2
+    for page in range(1, max_pages + 1):
+        batch, err = api("GET", f"repos/{REPO}/stargazers?per_page=100&page={page}")
+        if err or not isinstance(batch, list):
+            print(f"warning: could not read repo stargazers ({err}); falling back to per-user stars", file=sys.stderr)
+            return None
+        for user in batch:
+            if isinstance(user, dict) and user.get("login"):
+                names.add(user["login"].lower())
+        if len(batch) < 100:
+            return frozenset(names)
+    return None
+
+
+@functools.cache
 def has_starred(login: str) -> bool | None:
     """Return True if login starred REPO, False if not found, None on API error.
 
-    Checks the user's public starred repositories newest-first so recent stars
-    match on page 1 regardless of how many total stargazers REPO has.
+    Uses the cached repo stargazer set for small repos (<= 1,500 stars) and
+    falls back to the user's public starred list newest-first for larger repos.
     """
     if not LOGIN_RE.fullmatch(login):
         print(f"warning: ignoring invalid GitHub login {login!r}", file=sys.stderr)
         return None
+    stargazers = small_repo_stargazers()
+    if stargazers is not None:
+        return login.lower() in stargazers
     target_id = repo_id()
     target_name = REPO.lower()
     for page in range(1, MAX_STAR_PAGES + 1):
@@ -175,16 +207,21 @@ def touches_required_file(number: int) -> bool | None:
         page += 1
 
 
-def ask_body(login: str) -> str:
+def ask_body(login: str, *, approved: bool = False) -> str:
+    if approved:
+        requirement = "A star is required before a listing PR is merged"
+        next_step = "your PR will be ready to merge."
+    else:
+        requirement = "A star is required before a listing PR is reviewed and merged"
+        next_step = "your PR will continue through review."
     return "\n".join(
         [
             MARKER,
             f"Thanks for the submission, @{login}!",
             "",
-            "It looks like you haven't starred this repository yet. A star is "
-            "required before a listing PR enters the review queue — it's the "
-            "one thing we ask in return for listing your project, and it helps "
-            "more developers discover the list (and the projects on it).",
+            f"It looks like you haven't starred this repository yet. {requirement} "
+            "— it's the one thing we ask in return for listing your project, and "
+            "it helps more developers discover the list (and the projects on it).",
             "",
             f"You can star it at the top of https://github.com/{REPO}, or from a terminal:",
             "",
@@ -193,19 +230,19 @@ def ask_body(login: str) -> str:
             "```",
             "",
             f"Once you do, the `{LABEL}` label will be removed automatically "
-            "and your PR will enter the next review pass. If you already "
-            "starred and this bot missed it, leave a comment and a maintainer "
-            "will sort it out.",
+            f"and {next_step} If you already starred and this bot missed it, "
+            "leave a comment and a maintainer will sort it out.",
         ]
     )
 
 
-def thanks_body(login: str) -> str:
+def thanks_body(login: str, *, approved: bool = False) -> str:
+    ready = "your PR is ready to merge." if approved else "your PR is ready for review."
     return "\n".join(
         [
             MARKER,
             f"Thank you for the star, @{login}! The `{LABEL}` label has been "
-            "removed and your PR is ready for review.",
+            f"removed and {ready}",
         ]
     )
 
@@ -246,6 +283,8 @@ def upsert_comment(number: int, body: str, *, create: bool, dry_run: bool) -> No
             )
             if err:
                 print(f"warning: #{number}: failed to update comment ({err})", file=sys.stderr)
+            else:
+                time.sleep(1.0)
     elif create:
         print(f"  #{number}: posting star-check comment")
         if not dry_run:
@@ -256,12 +295,15 @@ def upsert_comment(number: int, body: str, *, create: bool, dry_run: bool) -> No
             )
             if err:
                 print(f"warning: #{number}: failed to post comment ({err})", file=sys.stderr)
+            else:
+                time.sleep(1.0)
 
 
 def flag_pr(pr: dict[str, Any], *, dry_run: bool) -> None:
     number = pr["number"]
     login = pr["user"]["login"]
     existing_labels = labels_of(pr)
+    approved = "agent:approved" in existing_labels
     if LABEL not in existing_labels:
         print(f"  #{number}: @{login} has not starred; adding label `{LABEL}`")
         if not dry_run:
@@ -270,13 +312,14 @@ def flag_pr(pr: dict[str, Any], *, dry_run: bool) -> None:
                 print(f"warning: #{number}: failed to add label ({err})", file=sys.stderr)
     else:
         print(f"  #{number}: @{login} still missing star (`{LABEL}` already set)")
-    upsert_comment(number, ask_body(login), create=True, dry_run=dry_run)
+    upsert_comment(number, ask_body(login, approved=approved), create=True, dry_run=dry_run)
 
 
 def clear_pr(pr: dict[str, Any], *, dry_run: bool) -> None:
     number = pr["number"]
     login = pr["user"]["login"]
     existing_labels = labels_of(pr)
+    approved = "agent:approved" in existing_labels
     if LABEL in existing_labels:
         print(f"  #{number}: @{login} has starred; removing label `{LABEL}`")
         if not dry_run:
@@ -287,7 +330,7 @@ def clear_pr(pr: dict[str, Any], *, dry_run: bool) -> None:
             )
             if err:
                 print(f"warning: #{number}: failed to remove label ({err})", file=sys.stderr)
-    upsert_comment(number, thanks_body(login), create=False, dry_run=dry_run)
+    upsert_comment(number, thanks_body(login, approved=approved), create=False, dry_run=dry_run)
 
 
 def open_prs() -> list[dict[str, Any]]:
