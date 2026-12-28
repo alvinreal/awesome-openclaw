@@ -1,0 +1,55 @@
+name: Star check
+
+# Checks that listing PR authors have starred the repository before their PR
+# enters the automated review queue. Adds `missing-star` + one comment if not
+# starred; removes the label and updates the comment to a thank-you when the
+# author stars (`watch` event) or on the 6-hour sweep.
+#
+# Runs on `pull_request_target` using the default branch checkout only, so no
+# untrusted PR code is ever executed with write permissions.
+
+on:
+  pull_request_target:
+    types: [opened, reopened, ready_for_review, synchronize]
+  watch:
+    types: [started]
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      check_all_open:
+        description: "Also check open unreviewed PRs without missing-star"
+        required: false
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: star-check-${{ (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') && github.run_id || github.event.pull_request.user.login || github.event.sender.login }}
+  cancel-in-progress: false
+
+jobs:
+  star-check:
+    name: Check repository star
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: read
+    steps:
+      - name: Check out default branch
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run star check
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CHECK_ALL_OPEN: ${{ inputs.check_all_open || 'false' }}
+        run: python3 scripts/star_check.py

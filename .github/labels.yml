@@ -43,6 +43,14 @@
   color: "fbca04"
   description: "Waiting on submitter for more information"
 
+- name: missing-star
+  color: "fbca04"
+  description: "PR author has not starred the repository yet"
+
+- name: maintainer-override
+  color: "0052cc"
+  description: "Maintainer override for automated gates"
+
 - name: broken-link
   color: "e4e669"
   description: "Link in entry is broken or 404"
