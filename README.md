@@ -170,7 +170,7 @@ Routers, catalogs, and provider bridges for the models an OpenClaw gateway calls
 - [openclaw/Tachikoma](https://github.com/openclaw/Tachikoma) ![GitHub Repo stars](https://img.shields.io/github/stars/openclaw/Tachikoma?style=social) - Official Swift SDK with one interface for many AI model providers.
 - [BlockRunAI/ClawRouter](https://github.com/BlockRunAI/ClawRouter) ![GitHub Repo stars](https://img.shields.io/github/stars/BlockRunAI/ClawRouter?style=social) - LLM router for OpenClaw with model selection and cost-control focus.
 - [linuxhsj/openclaw-zero-token](https://github.com/linuxhsj/openclaw-zero-token) ![GitHub Repo stars](https://img.shields.io/github/stars/linuxhsj/openclaw-zero-token?style=social) - Run OpenClaw against major AI models without traditional API tokens.
-- [mnfst/llm-gateway](https://github.com/mnfst/llm-gateway) ![GitHub Repo stars](https://img.shields.io/github/stars/mnfst/llm-gateway?style=social) - Open-source LLM gateway for routing requests across model providers.
+- [mnfst/manifest](https://github.com/mnfst/manifest) ![GitHub Repo stars](https://img.shields.io/github/stars/mnfst/manifest?style=social) - Open-source LLM gateway for routing requests across model providers.
 - [sandbaseai/cli](https://github.com/sandbaseai/cli) ![GitHub Repo stars](https://img.shields.io/github/stars/sandbaseai/cli?style=social) - CLI and local MCP bridge that configures OpenClaw to discover and use 2,000+ models and APIs.
 - [badrisnarayanan/antigravity-claude-proxy](https://github.com/badrisnarayanan/antigravity-claude-proxy) ![GitHub Repo stars](https://img.shields.io/github/stars/badrisnarayanan/antigravity-claude-proxy?style=social) - Proxy that exposes Antigravity Claude and Gemini models to Claude Code and OpenClaw.
 
