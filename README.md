@@ -249,6 +249,7 @@ Routers, catalogs, and provider bridges for the models an OpenClaw gateway calls
 <a id="alternative-clients-runtimes"></a>
 ## ⚡ Alternative Clients & Runtimes
 
+- [hummusonrails/ClawLens](https://github.com/hummusonrails/ClawLens) ![GitHub Repo stars](https://img.shields.io/github/stars/hummusonrails/ClawLens?style=social) - Free iPhone companion for Even Realities G2 with customizable OpenClaw dashboards and an optional self-hosted bridge (noncommercial source license; [App Store](https://apps.apple.com/us/app/clawlens-for-g2/id6852341595)).
 - [iOfficeAI/AionUi](https://github.com/iOfficeAI/AionUi) ![GitHub Repo stars](https://img.shields.io/github/stars/iOfficeAI/AionUi?style=social) - Free local cowork app and OpenClaw-style UI spanning multiple coding-agent ecosystems.
 - [zeroclaw-labs/zeroclaw](https://github.com/zeroclaw-labs/zeroclaw) ![GitHub Repo stars](https://img.shields.io/github/stars/zeroclaw-labs/zeroclaw?style=social) - Fast, small, fully autonomous AI personal assistant infrastructure — deploy anywhere, swap anything.
 - [nanocoai/nanoclaw](https://github.com/nanocoai/nanoclaw) ![GitHub Repo stars](https://img.shields.io/github/stars/nanocoai/nanoclaw?style=social) - Lightweight containerized OpenClaw alternative with messaging integrations, memory, and scheduled jobs.
