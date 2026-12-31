@@ -318,3 +318,7 @@ Routers, catalogs, and provider bridges for the models an OpenClaw gateway calls
 ## ⭐ Star History
 
 [![Star History Chart](https://api.star-history.com/svg?repos=alvinreal/awesome-openclaw&type=Date)](https://www.star-history.com/#alvinreal/awesome-openclaw&Date)
+
+## VeritasGraph
+
+- [VeritasGraph](https://github.com/bibinprathap/VeritasGraph) - Governed, on-prem GraphRAG and knowledge-graph framework with ontology-guided extraction, source provenance, citation-aware governed answers, abstention, answer receipts, MCP tools, and read-only structured-data access. MIT licensed; install the MCP server with `uvx veritasgraph-mcp`. [Documentation](https://bibinprathap.github.io/VeritasGraph/).
