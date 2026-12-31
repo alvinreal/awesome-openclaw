@@ -300,6 +300,7 @@ Routers, catalogs, and provider bridges for the models an OpenClaw gateway calls
 - [liyupi/ai-guide](https://github.com/liyupi/ai-guide) ![GitHub Repo stars](https://img.shields.io/github/stars/liyupi/ai-guide?style=social) - Broad Chinese AI resource guide including OpenClaw onboarding tutorials and practical model usage.
 - [centminmod/explain-openclaw](https://github.com/centminmod/explain-openclaw) ![GitHub Repo stars](https://img.shields.io/github/stars/centminmod/explain-openclaw?style=social) - Multi-AI documentation covering architecture, security, and deployment.
 - [shuolucs/Awesome-OpenClaw-Research](https://github.com/shuolucs/Awesome-OpenClaw-Research) ![GitHub Repo stars](https://img.shields.io/github/stars/shuolucs/Awesome-OpenClaw-Research?style=social) - Research-oriented collection of papers, analyses, and resources on the OpenClaw ecosystem.
+- [OpenClaw vs ZeroClaw, PicoClaw, NanoClaw & MemU Bot (2026 Comparison)](https://aiworkflows.tools/blog/openclaw-vs-zeroclaw-picoclaw-nanoclaw-memu-bot-ai-agents-compared-2026) - Side-by-side comparison of OpenClaw and lightweight claw-family agent runtimes across architecture, memory footprint, and setup trade-offs.
 
 <p align="right"><a href="#contents">⬆️ Back to Top</a></p>
 
