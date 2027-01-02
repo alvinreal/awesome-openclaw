@@ -242,6 +242,7 @@ Routers, catalogs, and provider bridges for the models an OpenClaw gateway calls
 - [win4r/openclaw-a2a-gateway](https://github.com/win4r/openclaw-a2a-gateway) ![GitHub Repo stars](https://img.shields.io/github/stars/win4r/openclaw-a2a-gateway?style=social) - OpenClaw plugin implementing the A2A (Agent-to-Agent) protocol for bidirectional agent communication.
 - [dream-num/openclaw-univer-office](https://github.com/dream-num/openclaw-univer-office) ![GitHub Repo stars](https://img.shields.io/github/stars/dream-num/openclaw-univer-office?style=social) - OpenClaw plugin for creating and reviewing collaborative office artifacts in Univer Workspace.
 - [techartdev/OpenClawHomeAssistant](https://github.com/techartdev/OpenClawHomeAssistant) ![GitHub Repo stars](https://img.shields.io/github/stars/techartdev/OpenClawHomeAssistant?style=social) - Home Assistant add-on that runs OpenClaw inside a Home Assistant instance.
+- [crawlapi-dev/crawl](https://github.com/crawlapi-dev/crawl) ![GitHub Repo stars](https://img.shields.io/github/stars/crawlapi-dev/crawl?style=social) - Web scraping CLI, ClawHub skill, and MCP server turning public URLs, JS pages, PDFs, Office docs, YouTube transcripts, and X posts into clean markdown or custom JSON Schema.
 - [redf0x1/camofox-browser](https://github.com/redf0x1/camofox-browser) ![GitHub Repo stars](https://img.shields.io/github/stars/redf0x1/camofox-browser?style=social) - Anti-detection browser server for agents, with an OpenClaw plugin.
 
 <p align="right"><a href="#contents">⬆️ Back to Top</a></p>
